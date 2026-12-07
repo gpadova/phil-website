@@ -227,15 +227,15 @@ export default function Home() {
                 <div className="intro__photo">
                   {/* biome-ignore lint/performance/noImgElement: the kit's plain markup */}
                   <img
-                    src="/assets/img/sportfish-wake.webp"
-                    srcSet="/assets/img/sportfish-wake-1000.webp 1000w, /assets/img/sportfish-wake.webp 1500w"
+                    src="/assets/img/sportfisher-hero.webp"
+                    srcSet="/assets/img/sportfisher-hero-1000.webp 1000w, /assets/img/sportfisher-hero.webp 1800w"
                     sizes="(max-width: 1023px) 100vw, 60vw"
-                    width={1500}
-                    height={834}
-                    alt="A large sport fishing yacht with a tuna tower heading out across deep blue water"
+                    width={1800}
+                    height={1566}
+                    alt="A large sport fishing yacht with a tuna tower and outriggers running along the Florida coast"
                     fetchPriority="high"
                     decoding="async"
-                    data-source="client"
+                    data-source="stand-in"
                   />
                 </div>
                 <HeroCards />
