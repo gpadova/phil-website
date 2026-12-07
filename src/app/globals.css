@@ -130,6 +130,9 @@ html main > section.intro {
   padding-top: calc(var(--nav) + var(--sp-6));
   padding-bottom: 0;
   background: linear-gradient(180deg, var(--tint) 0%, #fff 100%);
+  overflow-x: clip;
+  /* the space between the content column and the screen edge */
+  --bleed: calc((100vw - min(100vw - 2 * var(--gut), var(--container))) / 2);
 }
 .intro__grid {
   display: grid;
@@ -138,7 +141,7 @@ html main > section.intro {
 }
 @media (min-width: 1024px) {
   .intro__grid {
-    grid-template-columns: 6fr 5fr;
+    grid-template-columns: 5fr 7fr;
   }
 }
 .intro__copy {
@@ -190,24 +193,23 @@ html .intro h1 {
   color: var(--muted);
 }
 
-/* The photograph with two floating cards */
+/* The photograph with two floating cards: it runs off the right edge */
 .intro__visual {
   position: relative;
   padding: var(--sp-4) 0;
 }
 .intro__photo {
   overflow: hidden;
-  border-radius: 28px;
-  aspect-ratio: 4 / 5;
-  max-height: 600px;
-  width: 100%;
+  border-radius: 28px 0 0 28px;
+  height: clamp(560px, calc(100svh - var(--nav) - var(--sp-6) * 2), 780px);
+  margin-right: calc(var(--bleed) * -1);
   box-shadow: var(--shadow-card);
 }
 .intro__photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 42% 62%;
+  object-position: 50% 50%;
 }
 .float {
   position: absolute;
@@ -225,7 +227,7 @@ html .intro h1 {
 }
 .float--b {
   bottom: var(--sp-6);
-  right: calc(var(--sp-3) * -1);
+  right: var(--sp-5);
 }
 .float__title {
   display: flex;
@@ -272,7 +274,10 @@ html .intro h1 {
     padding: 0;
   }
   .intro__photo {
+    height: auto;
     aspect-ratio: 4 / 3;
+    margin-inline: calc(var(--bleed) * -1);
+    border-radius: 0;
   }
   .float--a {
     top: var(--sp-2);
@@ -291,7 +296,7 @@ html .intro h1 {
     font-size: 1.125rem;
   }
   .intro__photo {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 5;
   }
   .float {
     width: 196px;

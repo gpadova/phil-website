@@ -227,15 +227,15 @@ export default function Home() {
                 <div className="intro__photo">
                   {/* biome-ignore lint/performance/noImgElement: the kit's plain markup */}
                   <img
-                    src="/assets/img/photo-f16283427-1280.webp"
-                    srcSet="/assets/img/photo-f16283427-960.webp 960w, /assets/img/photo-f16283427-1280.webp 1280w, /assets/img/photo-f16283427.webp 1920w"
-                    sizes="(max-width: 1023px) 100vw, 45vw"
-                    width={1280}
-                    height={842}
-                    alt="A sport boat running across open green water off the Florida Keys"
+                    src="/assets/img/sportfish-wake.webp"
+                    srcSet="/assets/img/sportfish-wake-1000.webp 1000w, /assets/img/sportfish-wake.webp 1500w"
+                    sizes="(max-width: 1023px) 100vw, 60vw"
+                    width={1500}
+                    height={834}
+                    alt="A large sport fishing yacht with a tuna tower heading out across deep blue water"
                     fetchPriority="high"
                     decoding="async"
-                    data-source="stand-in"
+                    data-source="client"
                   />
                 </div>
                 <HeroCards />
@@ -434,15 +434,15 @@ export default function Home() {
               {/* biome-ignore lint/performance/noImgElement: the kit's plain markup */}
               <img
                 className="panel-cta__bg"
-                src="/assets/img/photo-f57019834-960.webp"
-                srcSet="/assets/img/photo-f57019834-960.webp 960w, /assets/img/photo-f57019834.webp 1280w"
+                src="/assets/img/sportfish-turquoise-1280.webp"
+                srcSet="/assets/img/sportfish-turquoise-1280.webp 1280w, /assets/img/sportfish-turquoise.webp 2484w"
                 sizes="100vw"
-                width={1280}
-                height={962}
+                width={2484}
+                height={834}
                 alt=""
                 loading="lazy"
                 decoding="async"
-                data-source="stand-in"
+                data-source="client"
               />
               <div className="panel-cta__text">
                 <h2 id="contact-h">Let&rsquo;s talk.</h2>
@@ -572,10 +572,6 @@ export default function Home() {
             <span>
               &copy; 2026 Pinpoint Financial. Licensed life insurance agent,
               Florida.
-            </span>
-            <span className="credits">
-              Photographs via Wikimedia Commons: EdoDodo (CC BY-SA 3.0),
-              cogdogblog (CC0)
             </span>
           </div>
         </div>
