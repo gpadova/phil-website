@@ -125,24 +125,41 @@ main h3 {
   }
 }
 
-/* ── Hero ───────────────────────────────────────────────── */
+/* ── Hero: the photograph runs full-bleed, the words sit in a white box ── */
 html main > section.intro {
-  padding-top: calc(var(--nav) + var(--sp-6));
+  padding-top: var(--nav);
   padding-bottom: 0;
-  background: linear-gradient(180deg, var(--tint) 0%, #fff 100%);
+  background: #fff;
   overflow-x: clip;
-  /* the space between the content column and the screen edge */
-  --bleed: calc((100vw - min(100vw - 2 * var(--gut), var(--container))) / 2);
 }
-.intro__grid {
+.intro__stage {
+  position: relative;
+  isolation: isolate;
   display: grid;
-  gap: var(--sp-5) var(--col-gap);
   align-items: center;
+  min-height: clamp(640px, calc(100svh - var(--nav) - 88px), 820px);
 }
-@media (min-width: 1024px) {
-  .intro__grid {
-    grid-template-columns: 5fr 7fr;
-  }
+.intro__photo {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+}
+.intro__photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.intro__wrap {
+  padding-block: var(--sp-6);
+}
+.intro__box {
+  max-width: 500px;
+  padding: var(--sp-5);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: var(--shadow-float);
 }
 .intro__copy {
   display: grid;
@@ -150,10 +167,9 @@ html main > section.intro {
   justify-items: start;
 }
 html .intro h1 {
-  font-size: clamp(2.5rem, 1.6rem + 3vw, 4.25rem);
+  font-size: clamp(2.375rem, 1.7rem + 2vw, 3.5rem);
   line-height: 1.04;
   letter-spacing: var(--display-tracking-xl, -0.025em);
-  max-width: 14ch;
   text-wrap: balance;
 }
 .intro__accent {
@@ -161,7 +177,7 @@ html .intro h1 {
 }
 .intro__lead {
   max-width: 40ch;
-  font-size: 1.25rem;
+  font-size: 1.1875rem;
   line-height: 1.5;
   color: var(--ink);
 }
@@ -172,7 +188,7 @@ html .intro h1 {
   display: flex;
   align-items: center;
   gap: var(--sp-2);
-  margin-top: var(--sp-2);
+  margin-top: var(--sp-1);
 }
 .advisor img {
   width: 48px;
@@ -193,117 +209,39 @@ html .intro h1 {
   color: var(--muted);
 }
 
-/* The photograph with two floating cards: it runs off the right edge */
-.intro__visual {
-  position: relative;
-  padding: var(--sp-4) 0;
-}
-.intro__photo {
-  overflow: hidden;
-  border-radius: 28px 0 0 28px;
-  height: clamp(560px, calc(100svh - var(--nav) - var(--sp-6) * 2), 780px);
-  margin-right: calc(var(--bleed) * -1);
-  box-shadow: var(--shadow-card);
-}
-.intro__photo img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 50%;
-}
-.float {
-  position: absolute;
-  display: grid;
-  gap: var(--sp-1);
-  width: 240px;
-  padding: var(--sp-2) 20px;
-  border-radius: 16px;
-  background: #fff;
-  box-shadow: var(--shadow-float);
-}
-.float--a {
-  top: var(--sp-6);
-  left: calc(var(--sp-5) * -1);
-}
-.float--b {
-  bottom: var(--sp-6);
-  right: var(--sp-5);
-}
-.float__title {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-1);
-  font-size: 0.8125rem;
-  font-weight: 500;
-  color: var(--muted);
-}
-.float__title .icon {
-  width: 16px;
-  height: 16px;
-  color: var(--p-accent);
-}
-.float__row {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  font-size: 0.9375rem;
-}
-.float__row b {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
-}
-.float__row + .float__row {
-  padding-top: var(--sp-1);
-  border-top: 1px solid var(--line);
-}
-.is-down {
-  color: var(--down);
-}
-.is-ours {
-  color: var(--p-accent);
-}
-.float__curve {
-  width: 100%;
-  height: auto;
-}
-.float .chip {
-  justify-self: start;
-}
-@media (max-width: 1023px) {
-  .intro__visual {
-    padding: 0;
+/* Below 1280px the box would hide the boat: photo on top, box pulled up over its edge */
+@media (max-width: 1279px) {
+  .intro__stage {
+    display: block;
+    min-height: 0;
   }
   .intro__photo {
-    height: auto;
-    aspect-ratio: 4 / 3;
-    margin-inline: calc(var(--bleed) * -1);
-    border-radius: 0;
+    position: relative;
+    display: block;
+    aspect-ratio: 16 / 10;
   }
-  .float--a {
-    top: var(--sp-2);
-    left: var(--sp-2);
+  .intro__wrap {
+    position: relative;
+    margin-top: calc(var(--sp-6) * -1);
+    padding-block: 0;
   }
-  .float--b {
-    bottom: var(--sp-2);
-    right: var(--sp-2);
+  .intro__box {
+    max-width: 640px;
   }
 }
 @media (max-width: 639px) {
-  html .intro h1 {
-    font-size: 2.375rem;
+  .intro__photo {
+    aspect-ratio: 4 / 3;
+  }
+  .intro__wrap {
+    margin-top: calc(var(--sp-4) * -1);
+  }
+  .intro__box {
+    padding: var(--sp-4) var(--sp-3);
+    border-radius: var(--radius-card);
   }
   .intro__lead {
     font-size: 1.125rem;
-  }
-  .intro__photo {
-    aspect-ratio: 4 / 5;
-  }
-  .float {
-    width: 196px;
-    padding: 12px var(--sp-2);
-  }
-  .float--b .chip {
-    display: none;
   }
 }
 
@@ -1025,14 +963,6 @@ html .nav.is-scrolled {
     clip-path: inset(-30% -10% -40% -10%);
   }
 }
-@keyframes m-unveil {
-  from {
-    clip-path: inset(8% 8% 8% 8% round 28px);
-  }
-  to {
-    clip-path: inset(-64px round 28px);
-  }
-}
 @keyframes m-settle {
   from {
     scale: 1.14;
@@ -1068,12 +998,6 @@ html .nav.is-scrolled {
     translate: -14px 0;
   }
 }
-@keyframes m-bob {
-  to {
-    translate: 0 -6px;
-  }
-}
-
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
@@ -1095,32 +1019,13 @@ html .nav.is-scrolled {
     animation: m-rise 0.9s var(--ease-out) 0.68s both;
   }
   .has-motion .intro__photo {
-    animation: m-unveil 1.3s var(--ease-out) 0.15s both;
+    animation: m-fade 1.2s var(--ease-out) both;
   }
   .has-motion .intro__photo img {
-    animation: m-settle 1.9s var(--ease-out) 0.15s both;
+    animation: m-settle 2.4s var(--ease-out) both;
   }
-  .has-motion .float--a {
-    animation:
-      m-rise 0.9s var(--ease-out) 0.8s both,
-      m-bob 5s ease-in-out 1.7s infinite alternate;
-  }
-  .has-motion .float--b {
-    animation:
-      m-rise 0.9s var(--ease-out) 1s both,
-      m-bob 6s ease-in-out 1.9s infinite alternate-reverse;
-  }
-  .has-motion .intro .curve__line {
-    stroke-dasharray: 1;
-    animation: m-draw 1.3s var(--ease-in-out) 1.25s both;
-  }
-  .has-motion .intro .curve__fill {
-    animation: m-fade 0.8s var(--ease-out) 1.8s both;
-  }
-  .has-motion .intro .curve__dot {
-    transform-box: fill-box;
-    transform-origin: center;
-    animation: m-pop 0.5s var(--ease-out) 2.4s both;
+  .has-motion .intro__box {
+    animation: m-rise 0.9s var(--ease-out) 0.1s both;
   }
   .has-motion .trust li {
     animation: m-rise 0.8s var(--ease-out) both;

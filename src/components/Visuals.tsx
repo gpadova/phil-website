@@ -116,34 +116,6 @@ function Curve({ className, id }: { className?: string; id: string }) {
   );
 }
 
-/* ── Hero: two floating cards over the photograph ───────────── */
-export function HeroCards() {
-  return (
-    <>
-      <div className="float float--a" aria-hidden="true">
-        <p className="float__title">
-          <Icon name="shield" /> In a down year
-        </p>
-        <div className="float__row">
-          <span>Market index</span>
-          <b className="is-down">−35%</b>
-        </div>
-        <div className="float__row">
-          <span>Your account</span>
-          <b className="is-ours">0%</b>
-        </div>
-      </div>
-      <div className="float float--b" aria-hidden="true">
-        <p className="float__title">
-          <Icon name="trendUp" /> Cash value
-        </p>
-        <Curve className="float__curve" id="curve-hero" />
-        <span className="chip">Still growing while you borrow</span>
-      </div>
-    </>
-  );
-}
-
 /* ── Benefit vignettes ──────────────────────────────────────── */
 export function GrowthVisual() {
   return (

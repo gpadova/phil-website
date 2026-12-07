@@ -2,7 +2,6 @@ import { FloorChart } from "@/components/Ledger";
 import {
   AccessVisual,
   GrowthVisual,
-  HeroCards,
   Icon,
   ProtectionVisual,
 } from "@/components/Visuals";
@@ -186,9 +185,27 @@ export default function Home() {
       <main id="top">
         {/* ── Hero ───────────────────────────────────────────── */}
         <section className="section intro" aria-labelledby="hero-h">
-          <div className="wrap">
-            <div className="intro__grid">
-              <div className="intro__copy">
+          <div className="intro__stage">
+            <picture className="intro__photo">
+              <source
+                media="(min-width: 1280px)"
+                srcSet="/assets/img/sportfisher-wide-1440.webp 1440w, /assets/img/sportfisher-wide.webp 2300w"
+                sizes="100vw"
+              />
+              <img
+                src="/assets/img/sportfisher-hero.webp"
+                srcSet="/assets/img/sportfisher-hero-1000.webp 1000w, /assets/img/sportfisher-hero.webp 1800w"
+                sizes="100vw"
+                width={1800}
+                height={1566}
+                alt="A large sport fishing yacht with a tuna tower and outriggers running along the Florida coast"
+                fetchPriority="high"
+                decoding="async"
+                data-source="stand-in"
+              />
+            </picture>
+            <div className="wrap intro__wrap">
+              <div className="intro__copy intro__box">
                 <h1 id="hero-h">
                   <Words text="Life insurance, built for" />{" "}
                   <span className="intro__accent">
@@ -223,24 +240,9 @@ export default function Home() {
                   </p>
                 </div>
               </div>
-              <div className="intro__visual">
-                <div className="intro__photo">
-                  {/* biome-ignore lint/performance/noImgElement: the kit's plain markup */}
-                  <img
-                    src="/assets/img/sportfisher-hero.webp"
-                    srcSet="/assets/img/sportfisher-hero-1000.webp 1000w, /assets/img/sportfisher-hero.webp 1800w"
-                    sizes="(max-width: 1023px) 100vw, 60vw"
-                    width={1800}
-                    height={1566}
-                    alt="A large sport fishing yacht with a tuna tower and outriggers running along the Florida coast"
-                    fetchPriority="high"
-                    decoding="async"
-                    data-source="stand-in"
-                  />
-                </div>
-                <HeroCards />
-              </div>
             </div>
+          </div>
+          <div className="wrap">
             <ul className="trust">
               {TRUST.map((t, i) => (
                 <li key={t.text} style={{ "--i": i } as React.CSSProperties}>
