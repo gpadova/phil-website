@@ -127,7 +127,7 @@ main h3 {
 
 /* ── Hero: the photograph runs full-bleed, the words sit in a white box ── */
 html main > section.intro {
-  padding-top: var(--nav);
+  padding-top: 0;
   padding-bottom: 0;
   background: #fff;
   overflow-x: clip;
@@ -137,7 +137,7 @@ html main > section.intro {
   isolation: isolate;
   display: grid;
   align-items: center;
-  min-height: clamp(640px, calc(100svh - var(--nav) - 88px), 820px);
+  min-height: clamp(700px, calc(100svh - 88px), 900px);
 }
 .intro__photo {
   position: absolute;
@@ -152,14 +152,39 @@ html main > section.intro {
   object-position: 50% 45%;
 }
 .intro__wrap {
-  padding-block: var(--sp-6);
+  padding-block: calc(var(--nav) + var(--sp-6)) var(--sp-6);
 }
+/* A frosted-glass panel: the photo shows through, blurred, behind the words.
+   No border, rim or inner glow: the edge is only glass meeting photograph. */
 .intro__box {
+  position: relative;
   max-width: 500px;
   padding: var(--sp-5);
   border-radius: 24px;
-  background: #fff;
+  background: rgba(255, 255, 255, 0.94);
   box-shadow: var(--shadow-float);
+}
+@supports (
+    (backdrop-filter: blur(1px)) or
+    (-webkit-backdrop-filter: blur(1px))
+  ) {
+  .intro__box {
+    background: linear-gradient(
+      150deg,
+      rgba(255, 255, 255, 0.62) 0%,
+      rgba(255, 255, 255, 0.46) 100%
+    );
+    -webkit-backdrop-filter: blur(30px) saturate(1.7);
+    backdrop-filter: blur(30px) saturate(1.7);
+    box-shadow: 0 24px 60px -20px rgba(11, 26, 74, 0.4);
+  }
+  .intro__box .advisor span {
+    color: color-mix(in oklab, var(--ink) 85%, transparent);
+  }
+  .intro__box .btn--secondary {
+    background: rgba(255, 255, 255, 0.35);
+    border-color: rgba(255, 255, 255, 0.7);
+  }
 }
 .intro__copy {
   display: grid;
@@ -215,10 +240,11 @@ html .intro h1 {
     display: block;
     min-height: 0;
   }
+  /* the header sits on the photo's first --nav pixels, so add them to its height */
   .intro__photo {
     position: relative;
     display: block;
-    aspect-ratio: 16 / 10;
+    height: calc(62.5vw + var(--nav));
   }
   .intro__wrap {
     position: relative;
@@ -231,7 +257,7 @@ html .intro h1 {
 }
 @media (max-width: 639px) {
   .intro__photo {
-    aspect-ratio: 4 / 3;
+    height: calc(75vw + var(--nav));
   }
   .intro__wrap {
     margin-top: calc(var(--sp-4) * -1);
@@ -919,10 +945,53 @@ html {
   scroll-padding-top: calc(var(--nav) + var(--sp-2));
 }
 html .nav {
-  transition: box-shadow 0.35s var(--ease-out);
+  transition:
+    background-color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    color 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
 }
 html .nav.is-scrolled {
   box-shadow: 0 10px 30px -18px rgba(11, 26, 74, 0.3);
+}
+/* At the top of the page the header lies on the hero photograph, see-through with
+   white words over a soft navy shade; once the page scrolls (Motion.tsx sets
+   .is-scrolled) or the phone menu opens, it turns white again. */
+html .nav::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -48px;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 26, 74, 0.5) 0%,
+    rgba(11, 26, 74, 0) 100%
+  );
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+}
+html .nav:not(.is-scrolled, .is-open) {
+  --ink: #fff;
+  background-color: transparent;
+  border-bottom-color: transparent;
+}
+html .nav:not(.is-scrolled, .is-open)::before {
+  opacity: 1;
+}
+html .nav:not(.is-scrolled, .is-open) .nav__link {
+  text-shadow: 0 1px 8px rgba(11, 26, 74, 0.35);
+}
+html .nav:not(.is-scrolled, .is-open) .nav__logo img {
+  filter: brightness(0) invert(1);
+}
+html .nav:not(.is-scrolled, .is-open) .nav__toggle {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+}
+.nav__logo img {
+  transition: filter 0.35s var(--ease-out);
 }
 
 /* Cards lift toward the pointer */
@@ -949,6 +1018,12 @@ html .nav.is-scrolled {
     opacity: 0;
     translate: 0 20px;
     filter: blur(6px);
+  }
+}
+@keyframes m-lift {
+  from {
+    opacity: 0;
+    translate: 0 20px;
   }
 }
 @keyframes m-word {
@@ -1024,8 +1099,9 @@ html .nav.is-scrolled {
   .has-motion .intro__photo img {
     animation: m-settle 2.4s var(--ease-out) both;
   }
+  /* no blur in this entrance: a filter would switch off the glass while it runs */
   .has-motion .intro__box {
-    animation: m-rise 0.9s var(--ease-out) 0.1s both;
+    animation: m-lift 0.9s var(--ease-out) 0.1s both;
   }
   .has-motion .trust li {
     animation: m-rise 0.8s var(--ease-out) both;
