@@ -44,3 +44,7 @@ next-env.d.ts
 .impeccable/review/
 .impeccable/reference/
 .impeccable/config.local.json
+
+# design-taste-frontend local state (contains a Chrome profile with cookies) and local screenshots
+.taste-skill/
+shots/

@@ -1,0 +1,20 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "design-system-font",
+        "value": "newsreader",
+        "createdAt": "2026-12-03T17:45:16.779Z",
+        "reason": "user confirmed serif headlines (Harbor pivot interview, 2026-12-03); DESIGN.md predates it"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-03T17:45:16.796Z",
+        "reason": "body sans paired with Newsreader, user confirmed Harbor pivot 2026-12-03"
+      }
+    ]
+  }
+}
