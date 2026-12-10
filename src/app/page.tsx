@@ -1,10 +1,14 @@
 import { FloorChart } from "@/components/Ledger";
+import { Arrow, JsonLd, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import {
   AccessVisual,
   GrowthVisual,
   Icon,
   ProtectionVisual,
 } from "@/components/Visuals";
+import { CAREER } from "@/content/phil";
+import { faqSchema } from "@/lib/schema";
+import { CTA, SITE, TEL } from "@/lib/site";
 
 /* Harbor look (2026-12-03), restructured 2026-12-07 to a plain advisor page:
    hero → three benefits → one chart → meet Phil → four steps → FAQ → contact.
@@ -12,10 +16,9 @@ import {
    explanations live in the FAQ, closed until asked for. Spacing: one 8px scale
    (globals.css, --sp-*). */
 
-const EMAIL = "phillip@planwithpinpoint.com";
-const PHONE = "321-652-5057";
-const TEL = `tel:+1${PHONE.replace(/-/g, "")}`;
-const MAIN = "I’d like to learn more";
+const EMAIL = SITE.email;
+const PHONE = SITE.phone;
+const MAIN = CTA;
 
 /* The headline's words, each in a mask so it can rise into place */
 function Words({ text, start = 0 }: { text: string; start?: number }) {
@@ -27,15 +30,6 @@ function Words({ text, start = 0 }: { text: string; start?: number }) {
       </span>
     </span>
   ));
-}
-
-function Arrow() {
-  return (
-    <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
-      <path className="m-arrow__stem" d="M1 6h8" />
-      <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
-    </svg>
-  );
 }
 
 const TRUST = [
@@ -61,14 +55,6 @@ const BENEFITS = [
     text: "When the market has a bad year, your account doesn’t go backwards. Zero is the floor.",
     visual: <ProtectionVisual />,
   },
-];
-
-/* From his LinkedIn; Phil to confirm before launch */
-const CAREER: [string, string][] = [
-  ["1997", "Runs restaurant franchises in Las Vegas"],
-  ["2009", "Becomes a financial advisor at Edward Jones"],
-  ["2016", "Opens his own planning practice"],
-  ["2025", "Founds Pinpoint Financial"],
 ];
 
 const STEPS: [string, string, string][] = [
@@ -128,59 +114,7 @@ const FAQ: [string, string][] = [
 export default function Home() {
   return (
     <>
-      <header className="nav nav--centre">
-        <div className="wrap nav__bar">
-          <a className="skip-link" href="#top">
-            Skip to content
-          </a>
-          <a className="nav__logo" href="#top" aria-label="Pinpoint Financial">
-            {/* biome-ignore lint/performance/noImgElement: the kit's plain markup */}
-            <img
-              src="/brand/pinpoint-financial-logo.png"
-              alt=""
-              width={1049}
-              height={317}
-            />
-          </a>
-          <nav className="nav__links" aria-label="Main">
-            <div className="nav__item">
-              <a className="nav__link" href="#benefits">
-                Benefits
-              </a>
-            </div>
-            <div className="nav__item">
-              <a className="nav__link" href="#process">
-                How it works
-              </a>
-            </div>
-            <div className="nav__item">
-              <a className="nav__link" href="#faq">
-                FAQ
-              </a>
-            </div>
-          </nav>
-          <div className="nav__actions">
-            <a className="btn btn--primary" href="#contact">
-              {MAIN}
-            </a>
-          </div>
-          <button
-            className="nav__toggle"
-            type="button"
-            aria-expanded="false"
-            aria-label="Menu"
-          >
-            <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
-              <path
-                d="M2 5h14M2 13h14"
-                stroke="currentColor"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-            </svg>
-          </button>
-        </div>
-      </header>
+      <SiteHeader current="home" />
 
       <main id="top">
         {/* ── Hero ───────────────────────────────────────────── */}
@@ -407,7 +341,7 @@ export default function Home() {
               <h2 id="faq-h">Questions I hear every week</h2>
               <p>
                 Something else on your mind? Call me at{" "}
-                <a className="link" href={TEL}>
+                <a className="inline-link" href={TEL}>
                   {PHONE}
                 </a>
                 .
@@ -528,56 +462,8 @@ export default function Home() {
         </section>
       </main>
 
-      {/* ── Footer ─────────────────────────────────────────── */}
-      <footer className="footer footer--dark ground-inverse site-footer">
-        <div className="wrap">
-          <div className="site-footer__top">
-            <a
-              className="nav__logo"
-              href="#top"
-              aria-label="Pinpoint Financial"
-            >
-              {/* biome-ignore lint/performance/noImgElement: the kit's plain markup */}
-              <img
-                className="brand-logo"
-                src="/brand/pinpoint-financial-logo-white.png"
-                alt=""
-                width={1049}
-                height={317}
-              />
-            </a>
-            <nav className="site-footer__links" aria-label="Footer">
-              <a href="#benefits">Benefits</a>
-              <a href="#process">How it works</a>
-              <a href="#faq">FAQ</a>
-              <a href="#contact">Contact</a>
-            </nav>
-            <div className="site-footer__contact">
-              <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
-              <a href={TEL}>{PHONE}</a>
-            </div>
-          </div>
-          <p className="footer__disclosure">
-            Everything on this page is education, not a recommendation, and not
-            tax or legal advice. Indexed universal life insurance is a life
-            insurance contract; policy values depend on the funding, the
-            crediting method, caps, participation rates, charges, and the
-            carrier&rsquo;s terms, all of which are shown in a personalized
-            illustration available on request. Loans and withdrawals reduce cash
-            value and death benefit and may have tax consequences if a policy
-            lapses or is surrendered. Guarantees are backed by the claims-paying
-            ability of the issuing carrier. The examples on this page are
-            hypothetical and are not a policy illustration. Talk to your own tax
-            and legal advisors.
-          </p>
-          <div className="footer__legal">
-            <span>
-              &copy; 2026 Pinpoint Financial. Licensed life insurance agent,
-              Florida.
-            </span>
-          </div>
-        </div>
-      </footer>
+      <SiteFooter />
+      <JsonLd data={faqSchema(FAQ)} />
     </>
   );
 }

@@ -47,13 +47,13 @@
 }
 
 /* ── Sections: content height, one rhythm ─────────────────── */
-html main > section.section {
+html main > :is(section, article).section {
   height: auto;
   min-height: 0;
   display: block;
   padding-block: var(--section-y);
 }
-html main > section.section > .wrap {
+html main > :is(section, article).section > .wrap {
   height: auto;
   display: block;
 }
@@ -954,7 +954,7 @@ html .nav {
 html .nav.is-scrolled {
   box-shadow: 0 10px 30px -18px rgba(11, 26, 74, 0.3);
 }
-/* At the top of the page the header lies on the hero photograph, see-through with
+/* At the top of the home page the header lies on the hero photograph, see-through with
    white words over a soft navy shade; once the page scrolls (Motion.tsx sets
    .is-scrolled) or the phone menu opens, it turns white again. */
 html .nav::before {
@@ -971,21 +971,21 @@ html .nav::before {
   opacity: 0;
   transition: opacity 0.35s var(--ease-out);
 }
-html .nav:not(.is-scrolled, .is-open) {
+html:has(.intro) .nav:not(.is-scrolled, .is-open) {
   --ink: #fff;
   background-color: transparent;
   border-bottom-color: transparent;
 }
-html .nav:not(.is-scrolled, .is-open)::before {
+html:has(.intro) .nav:not(.is-scrolled, .is-open)::before {
   opacity: 1;
 }
-html .nav:not(.is-scrolled, .is-open) .nav__link {
+html:has(.intro) .nav:not(.is-scrolled, .is-open) .nav__link {
   text-shadow: 0 1px 8px rgba(11, 26, 74, 0.35);
 }
-html .nav:not(.is-scrolled, .is-open) .nav__logo img {
+html:has(.intro) .nav:not(.is-scrolled, .is-open) .nav__logo img {
   filter: brightness(0) invert(1);
 }
-html .nav:not(.is-scrolled, .is-open) .nav__toggle {
+html:has(.intro) .nav:not(.is-scrolled, .is-open) .nav__toggle {
   color: #fff;
   border-color: rgba(255, 255, 255, 0.6);
   background: rgba(255, 255, 255, 0.12);
@@ -1268,4 +1268,154 @@ html .nav:not(.is-scrolled, .is-open) .nav__toggle {
   .has-motion [data-reveal].is-in {
     opacity: 1;
   }
+}
+
+/* ── Inner pages: About, legal ─────────────────────────────
+   No hero photograph, so the header is solid white and the page starts
+   below it. Reading pages use one narrow column. */
+main.page {
+  padding-top: var(--nav);
+}
+main.page h1 {
+  font-size: clamp(2.25rem, 1.6rem + 2.4vw, 3.5rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+.crumbs {
+  margin-bottom: var(--sp-2);
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+.crumbs a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.crumbs a:hover {
+  color: var(--ink);
+}
+html main > :is(section, article).section > .wrap.prose {
+  max-width: 720px;
+}
+.prose > * + * {
+  margin-top: var(--sp-2);
+}
+.prose h2 {
+  margin-top: var(--sp-5);
+  font-size: clamp(1.625rem, 1.3rem + 1vw, 2.125rem);
+}
+.prose section > * + * {
+  margin-top: var(--sp-2);
+}
+.prose p,
+.prose li {
+  font-size: 1.0625rem;
+  line-height: 1.65;
+  max-width: 68ch;
+}
+.prose ul {
+  display: grid;
+  gap: var(--sp-1);
+  padding-left: 1.25em;
+  list-style: disc;
+}
+.prose ul li::marker {
+  color: var(--p-accent);
+}
+
+/* Talk to Phil: the closing call on the inner pages */
+.talk {
+  padding: var(--sp-4);
+  border-radius: var(--radius-card);
+  background: var(--p-inv-bg);
+  color: #fff;
+}
+.prose .talk {
+  margin-top: var(--sp-5);
+}
+.prose .talk h2 {
+  margin-top: 0;
+  color: #fff;
+}
+.prose .talk p {
+  margin-top: var(--sp-2);
+  color: #dfe4ef;
+}
+.talk .btn-row {
+  margin-top: var(--sp-3);
+  align-items: center;
+}
+.talk .btn--primary {
+  --action: #fff;
+  --action-ink: var(--p-inv-bg);
+  background: #fff;
+  color: var(--p-inv-bg);
+}
+.talk__call {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  min-height: 44px;
+  color: #fff;
+  font-weight: 500;
+}
+.talk__call:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* About: the facts, as a definition list */
+.facts {
+  display: grid;
+  gap: 0;
+  max-width: 880px;
+}
+.facts > div {
+  display: grid;
+  gap: var(--sp-1);
+  padding-block: var(--sp-3);
+  border-bottom: 1px solid color-mix(in oklab, var(--p-ink) 12%, transparent);
+}
+@media (min-width: 768px) {
+  .facts > div {
+    grid-template-columns: 200px 1fr;
+    gap: var(--sp-4);
+  }
+}
+.facts dt {
+  font-weight: 600;
+}
+.facts dd {
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* Footer: legal links beside the copyright */
+html .site-footer .footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: var(--sp-1) var(--sp-4);
+}
+.footer__legal-links {
+  display: inline-flex;
+  gap: var(--sp-3);
+}
+
+/* A link inside a sentence: underlined, no arrow (the kit's .link is a
+   standalone call with an arrow) */
+.inline-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: color-mix(in oklab, currentColor 40%, transparent);
+}
+.inline-link:hover {
+  color: var(--p-accent);
+  text-decoration-color: currentColor;
+}
+/* The first block of an inner page sits closer under the header */
+main.page > :first-child {
+  padding-top: var(--sp-6);
 }

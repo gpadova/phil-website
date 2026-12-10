@@ -1,0 +1,27 @@
+import { abs, licenseLine, PHIL, SITE } from "@/lib/site";
+
+/* /llms.txt: a plain-text map of the site for AI tools (llmstxt.org).
+   Few tools read it today; it costs nothing. */
+export const dynamic = "force-static";
+
+export function GET() {
+  const lines = [
+    `# ${SITE.name}`,
+    "",
+    `> ${SITE.description}`,
+    "",
+    `${PHIL.name} (${PHIL.shortName}), ${PHIL.jobTitle}, ${PHIL.credential}. ${licenseLine()}. Based in ${SITE.city}, ${SITE.regionName}. Phone ${SITE.phone}, email ${SITE.email}.`,
+    "",
+    "Everything on this site is education, not tax or legal advice. No policy illustration figures are published; illustrations are built per person on request.",
+    "",
+    "## Pages",
+    "",
+    `- [Home](${abs("/")}): what a properly structured, max-funded IUL does, how working with Phil works, and common questions`,
+    `- [About Phil Isan](${abs("/about")}): career, licensing, how he is paid`,
+    `- [Disclosures](${abs("/disclosures")}): important information about indexed universal life`,
+    "",
+  ];
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+}
