@@ -91,12 +91,21 @@ export default function About() {
                   <a className="inline-link" href={l.lookupUrl} rel="noopener">
                     Look it up with the Florida Department of Financial Services
                   </a>
-                  {l.npn ? ` (NPN ${l.npn})` : ""}.
+                  .
+                </dd>
+              </div>
+              <div>
+                <dt>What I offer</dt>
+                <dd>
+                  Insurance only. I don&rsquo;t sell securities or give
+                  investment advice.
                 </dd>
               </div>
               <div>
                 <dt>Credential</dt>
-                <dd>{PHIL.credential}</dd>
+                <dd>
+                  {PHIL.credential}, through {PHIL.credentialIssuer}
+                </dd>
               </div>
               <div>
                 <dt>Experience</dt>

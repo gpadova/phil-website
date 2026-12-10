@@ -5,7 +5,7 @@
 
    Waiting on Phil (see the questions in docs/research/seo-ai-seo.md):
    - which domain he keeps (planwithpinpoint.com or pinpointfinancial.us)
-   - his Florida license number and NPN, and any other licensed states
+   - any licensed states besides Florida
    - the exact legal name and casing of the business */
 
 export const SITE = {
@@ -36,15 +36,16 @@ export const PHIL = {
   shortName: "Phil Isan",
   jobTitle: "President, Pinpoint Financial",
   credential: "Certified IUL Specialist",
+  credentialIssuer: "IUL Insiders",
   portrait: "/brand/phil-portrait.jpg",
-  /* Florida DFS license number and NPN: fill in once Phil sends them.
-     When set, the footer, the About page and the structured data show the
-     number and link to the state's public lookup. */
+  /* From Phil, 2026-12-10. He is insurance-only: his Series 7 and 66 are no
+     longer active, so nothing on the site may offer securities or
+     investment advice. */
   license: {
     state: "Florida",
     type: "Life insurance agent",
-    number: null as string | null,
-    npn: null as string | null,
+    number: "P230377",
+    npn: "15712401",
     lookupUrl: "https://licenseesearch.fldfs.com/",
   },
   /* His public profiles, for the structured data only (no social links on
@@ -62,9 +63,8 @@ export const CTA = "I’d like to learn more";
 
 export const abs = (path = "/") => new URL(path, SITE.url).toString();
 
-/* The licence line used in the footer and on the About page */
+/* The license line used in the footer, About, disclosures and llms.txt */
 export function licenseLine(): string {
   const l = PHIL.license;
-  if (l.number) return `${l.type}, ${l.state} license #${l.number}`;
-  return `Licensed ${l.type.toLowerCase()}, ${l.state}`;
+  return `${l.type}, ${l.state} license #${l.number}, NPN ${l.npn}`;
 }

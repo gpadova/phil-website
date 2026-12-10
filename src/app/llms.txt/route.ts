@@ -10,7 +10,7 @@ export function GET() {
     "",
     `> ${SITE.description}`,
     "",
-    `${PHIL.name} (${PHIL.shortName}), ${PHIL.jobTitle}, ${PHIL.credential}. ${licenseLine()}. Based in ${SITE.city}, ${SITE.regionName}. Phone ${SITE.phone}, email ${SITE.email}.`,
+    `${PHIL.name} (${PHIL.shortName}), ${PHIL.jobTitle}, ${PHIL.credential} (${PHIL.credentialIssuer}). ${licenseLine()}. Insurance only: no securities or investment advice. Based in ${SITE.city}, ${SITE.regionName}. Phone ${SITE.phone}, email ${SITE.email}.`,
     "",
     "Everything on this site is education, not tax or legal advice. No policy illustration figures are published; illustrations are built per person on request.",
     "",

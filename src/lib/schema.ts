@@ -16,7 +16,7 @@ function license(): Json {
     "@type": "EducationalOccupationalCredential",
     credentialCategory: "license",
     name: `${l.state} ${l.type} license`,
-    ...(l.number ? { identifier: l.number } : {}),
+    identifier: l.number,
     recognizedBy: {
       "@type": "GovernmentOrganization",
       name: "Florida Department of Financial Services",
@@ -73,12 +73,22 @@ export function siteGraph(): Json {
         telephone: `+1-${SITE.phone}`,
         email: SITE.email,
         worksFor: { "@id": ORG_ID },
+        identifier: {
+          "@type": "PropertyValue",
+          propertyID: "NPN",
+          name: "National Producer Number",
+          value: PHIL.license.npn,
+        },
         hasCredential: [
           license(),
           {
             "@type": "EducationalOccupationalCredential",
             credentialCategory: "certification",
             name: PHIL.credential,
+            recognizedBy: {
+              "@type": "Organization",
+              name: PHIL.credentialIssuer,
+            },
           },
         ],
         knowsAbout: [

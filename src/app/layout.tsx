@@ -33,7 +33,7 @@ const verification: Metadata["verification"] = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `IUL advisor in ${SITE.city}, ${SITE.regionName} | ${SITE.name}`,
+    default: `IUL specialist in ${SITE.city}, ${SITE.regionName} | ${SITE.name}`,
     template: `%s | ${SITE.name}`,
   },
   description: SITE.description,

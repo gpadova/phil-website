@@ -108,7 +108,8 @@ export function SiteFooter() {
           and may have tax consequences if a policy lapses or is surrendered.
           Guarantees are backed by the claims-paying ability of the issuing
           carrier. The examples on this site are hypothetical and are not a
-          policy illustration. Talk to your own tax and legal advisors.
+          policy illustration. Phil Isan offers insurance only, not securities
+          or investment advice. Talk to your own tax and legal advisors.
         </p>
         <div className="footer__legal">
           <span>

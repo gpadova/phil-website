@@ -11,7 +11,7 @@ export const metadata = pageMeta({
   path: "/disclosures",
 });
 
-const UPDATED = "December 7, 2026";
+const UPDATED = "December 10, 2026";
 
 export default function Disclosures() {
   return (
@@ -31,6 +31,12 @@ export default function Disclosures() {
               {PHIL.name}, {PHIL.jobTitle}. {licenseLine()}. Insurance products
               are offered only where I am licensed and are issued by the
               insurance company, not by {SITE.name}.
+            </p>
+            <p>
+              I offer insurance only. I do not hold an active securities
+              registration, and I do not sell securities or give investment
+              advice. My {PHIL.credential} credential is through{" "}
+              {PHIL.credentialIssuer}; it is not a state license.
             </p>
 
             <h2>Education, not advice</h2>

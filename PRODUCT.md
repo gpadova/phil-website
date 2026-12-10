@@ -45,7 +45,7 @@ His stated message philosophy: "The message I want to put out is not what I'm se
 
 - Single landing page first; a resources/learn hub is a later extension.
 - **Compliance constraint:** the specific illustration figures (6.59%, $4M, 5% loan rate, $969K, etc.) are carrier illustration outputs. Do not publish them on the page. Use concepts and analogies as the hook; gate the numbers behind the consultation. Where a number is used for a *general* contrast (IRA/401(k) contribution limits, 59½, 10% penalty, the 2008 drawdown-vs-recovery arithmetic, brokerage ~1%/yr fees), it is general-market fact, not a policy illustration, and may be used with a disclaimer.
-- Required legal footer: general disclaimer that content is educational, not tax/legal advice; policy illustrations available on request; licensed in Florida [inferred — confirm licensing states and license number with Phil].
+- Required legal footer: general disclaimer that content is educational, not tax/legal advice; policy illustrations available on request; Florida license #P230377, NPN 15712401; insurance only, no securities or investment advice (Series 7 and 66 no longer active; confirmed by Phil, December 2026).
 - Terminology: "Indexed Universal Life (IUL)", "max-funded", "cash value", "death benefit", "index allocation", "positive arbitrage", "be your own bank". Never "Pinpoint Planning and Strategic Consulting".
 - Remove every trace of the legacy entity name.
 - No TikTok links. Instagram/Facebook/LinkedIn links are on hold until the old posts are removed [inferred: do not link to socials in v1].
@@ -65,7 +65,7 @@ His stated message philosophy: "The message I want to put out is not what I'm se
 - docs/client-brief.md — full paraphrase of the discovery call, including the three objections, the benefit pillars, the two case-study profiles, the process, and his content pillars.
 - Attio contact record: name, title, email, LinkedIn, location.
 - Photos / logos recovered by the research agent live in docs/research/assets/ (not deployed). The shipping portrait is public/brand/phil-portrait.jpg — his office portrait from the Facebook page, cropped to exclude the baked-in logo; provenance embedded in the JPEG comment.
-- **Absent — do not fabricate:** client testimonials, carrier names, credentials beyond "Certified IUL Specialist", years in business, press, exact license numbers, AUM figures, and any published policy illustration numbers.
+- **Absent — do not fabricate:** client testimonials, carrier names, credentials beyond "Certified IUL Specialist" (through IUL Insiders), years in business, press, licenses outside Florida, AUM figures, and any published policy illustration numbers.
 
 ## Product Principles
 
