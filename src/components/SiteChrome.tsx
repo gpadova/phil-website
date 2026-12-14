@@ -1,4 +1,5 @@
 import { Icon } from "@/components/Visuals";
+import { COMPARE, STRATEGIES } from "@/content/library";
 import { CTA, licenseLine, SITE, TEL } from "@/lib/site";
 
 /* The header and footer every page shares.
@@ -6,13 +7,64 @@ import { CTA, licenseLine, SITE, TEL } from "@/lib/site";
    load, so the kit scripts (nav menu, hero entrance, scroll reveals) start
    fresh on every page. */
 
-type Current = "home" | "about" | "legal";
+type Current = "home" | "strategies" | "compare" | "about" | "legal";
 
-const NAV: { href: string; label: string; page?: Current }[] = [
-  { href: "/#process", label: "How it works" },
+type NavItem = {
+  href: string;
+  label: string;
+  page?: Current;
+  /* a dropdown: its links, under a one-line heading */
+  menu?: {
+    heading: string;
+    links: { href: string; label: string; line: string }[];
+  };
+};
+
+const NAV: NavItem[] = [
+  {
+    href: "/strategies",
+    label: "Strategies",
+    page: "strategies",
+    menu: {
+      heading: "What your money can do",
+      links: STRATEGIES.map((t) => ({
+        href: `/strategies/${t.slug}`,
+        label: t.short,
+        line: t.card,
+      })),
+    },
+  },
+  {
+    href: "/compare",
+    label: "Compare your plan",
+    page: "compare",
+    menu: {
+      heading: "How it stacks up against what you have",
+      links: COMPARE.map((t) => ({
+        href: `/compare/${t.slug}`,
+        label: t.short,
+        line: t.card,
+      })),
+    },
+  },
   { href: "/about", label: "About Phil", page: "about" },
   { href: "/#faq", label: "FAQ" },
 ];
+
+function Chevron() {
+  return (
+    <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
+      <path
+        d="M3 4.5 6 7.5l3-3"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
 
 export function Arrow() {
   return (
@@ -43,7 +95,26 @@ export function SiteHeader({ current }: { current: Current }) {
                 aria-current={n.page && n.page === current ? "page" : undefined}
               >
                 {n.label}
+                {n.menu && <Chevron />}
               </a>
+              {n.menu && (
+                <div className="nav__menu">
+                  <div className="wrap menu-grid">
+                    <p className="menu-grid__head">
+                      {n.menu.heading}
+                      <a className="inline-link" href={n.href}>
+                        See all
+                      </a>
+                    </p>
+                    {n.menu.links.map((l) => (
+                      <a key={l.href} className="menu-link" href={l.href}>
+                        {l.label}
+                        <span>{l.line}</span>
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           ))}
         </nav>
@@ -88,6 +159,8 @@ export function SiteFooter() {
             />
           </a>
           <nav className="site-footer__links" aria-label="Footer">
+            <a href="/strategies">Strategies</a>
+            <a href="/compare">Compare your plan</a>
             <a href="/#process">How it works</a>
             <a href="/about">About Phil</a>
             <a href="/#faq">FAQ</a>

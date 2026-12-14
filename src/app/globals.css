@@ -112,16 +112,29 @@ main h3 {
   color: var(--p-accent);
 }
 
-/* The PinPoint Financial wordmark (the client's own file) */
-.nav__logo img,
-.footer .brand-logo {
+/* The PinPoint Financial wordmark (the client's own file). Phil asked for
+   it bigger (2026-12-10), so the bar is 80px tall on a laptop. */
+/* html-prefixed: the kit's stylesheets load after this file and would
+   otherwise win at equal specificity (they set the logo to 24px). */
+@media (min-width: 1024px) {
+  html:root {
+    --nav: 84px;
+  }
+}
+html .nav__logo img,
+html .footer .brand-logo {
   display: block;
   width: auto;
-  height: 44px;
+  height: 60px;
+}
+@media (max-width: 1023px) {
+  html .nav__logo img {
+    height: 46px;
+  }
 }
 @media (max-width: 639px) {
-  .nav__logo img {
-    height: 34px;
+  html .nav__logo img {
+    height: 40px;
   }
 }
 
@@ -575,8 +588,15 @@ html main > section.section > .wrap.split {
 }
 @media (min-width: 1024px) {
   .steps {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
+}
+.steps__after {
+  max-width: 60ch;
+  margin-top: var(--sp-4);
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  color: var(--muted);
 }
 .steps li {
   display: grid;
@@ -1418,4 +1438,351 @@ html .site-footer .footer__legal {
 /* The first block of an inner page sits closer under the header */
 main.page > :first-child {
   padding-top: var(--sp-6);
+}
+
+/* ── Strategies and Compare (2026-12-14) ──────────────────────
+   Cards that lead to a topic page, the dropdown menus, the topic page
+   heading, the side-by-side table and the numbered accordion. */
+
+/* Dropdown panels: dark words even while the bar is see-through on the hero */
+.nav__menu {
+  --ink: var(--p-ink);
+  --muted: var(--p-muted);
+  color: var(--p-ink);
+  text-shadow: none;
+}
+.menu-grid {
+  display: grid;
+  gap: var(--sp-1) var(--sp-4);
+}
+@media (min-width: 1024px) {
+  .menu-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.menu-grid__head {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-1);
+  font-size: 0.875rem;
+  color: var(--p-muted);
+}
+.menu-link {
+  display: grid;
+  gap: 2px;
+  padding: var(--sp-2) 0;
+  font-weight: 500;
+  color: var(--p-ink);
+}
+.menu-link span {
+  font-weight: 400;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--p-muted);
+}
+.menu-link:hover {
+  color: var(--p-accent);
+}
+@media (max-width: 1023px) {
+  .menu-grid__head {
+    display: none;
+  }
+  .menu-link {
+    padding: var(--sp-1) 0;
+  }
+}
+
+/* Topic cards: icon, title, one line, arrow */
+.topic-cards {
+  display: grid;
+  gap: var(--sp-3);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+@media (min-width: 768px) {
+  .topic-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .topic-cards--compact {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.topic-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: var(--sp-3);
+  height: 100%;
+  padding: var(--card-pad);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+  color: var(--p-ink);
+  transition:
+    border-color 0.25s ease,
+    transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+}
+.topic-card:hover {
+  border-color: color-mix(in oklab, var(--p-accent) 45%, transparent);
+  box-shadow: var(--shadow-float);
+}
+@media (hover: hover) and (pointer: fine) {
+  .topic-card:hover {
+    transform: translateY(-2px);
+  }
+}
+.topic-card__icon,
+.topic-head__icon {
+  display: inline-grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: var(--tint);
+  color: var(--p-accent);
+}
+.topic-card__icon .icon,
+.topic-head__icon .icon {
+  width: 24px;
+  height: 24px;
+}
+.topic-card__body {
+  display: grid;
+  gap: 4px;
+}
+.topic-card__body b {
+  font: 400 1.375rem / 1.2 var(--font-display);
+  letter-spacing: var(--display-tracking);
+}
+.topic-card__body span {
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.topic-card .m-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--p-accent);
+}
+.topic-cards--compact .topic-card {
+  gap: var(--sp-2);
+  padding: var(--sp-3);
+}
+.topic-cards--compact .topic-card__icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+}
+.topic-cards--compact .topic-card__body b {
+  font-size: 1.1875rem;
+}
+.topic-cards--compact .topic-card__body span {
+  font-size: 0.9375rem;
+}
+
+/* Topic page heading */
+.topic-head__body {
+  display: grid;
+  gap: var(--sp-3);
+  justify-items: start;
+  max-width: 46rem;
+}
+.topic-head__lead {
+  max-width: 48ch;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--ink);
+}
+.topic-head .btn-row {
+  margin-top: var(--sp-1);
+}
+.topic-head .btn .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* Side by side */
+.compare {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+.compare table {
+  width: 100%;
+  min-width: 560px;
+  border-collapse: collapse;
+  font-size: 1rem;
+  line-height: 1.45;
+}
+.compare th,
+.compare td {
+  padding: var(--sp-2) var(--sp-3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--line);
+}
+.compare tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.compare thead th {
+  font: 600 0.9375rem / 1.3 var(--font-text);
+  color: var(--p-ink);
+  background: var(--p-surface);
+}
+.compare tbody th {
+  width: 26%;
+  font-weight: 600;
+  color: var(--p-ink);
+}
+.compare td {
+  width: 37%;
+  color: var(--ink);
+}
+.compare .compare__ours {
+  background: var(--tint);
+}
+.compare thead .compare__ours {
+  color: #fff;
+  background: var(--p-accent);
+}
+.compare__note {
+  margin-top: var(--sp-2);
+}
+
+/* Numbered accordion: "Tax saving 1", "Tax saving 2"... */
+.qa--num summary {
+  align-items: center;
+}
+.qa__q {
+  display: grid;
+  gap: 2px;
+}
+.qa__label {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--p-accent);
+}
+
+/* An odd card out spans the row, so a list of five never ends on an orphan */
+@media (min-width: 768px) {
+  .topic-cards:not(.topic-cards--compact) > li:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+}
+
+/* Compare index: the four tests */
+.tests {
+  display: grid;
+  gap: var(--sp-3);
+  margin: 0 0 var(--sp-5);
+  padding: var(--sp-4) 0;
+  border-block: 1px solid var(--line);
+  list-style: none;
+}
+@media (min-width: 640px) {
+  .tests {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1024px) {
+  .tests {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.tests li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.tests b {
+  display: block;
+  font-size: 1rem;
+  color: var(--p-ink);
+}
+.tests .icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 2px;
+  color: var(--p-accent);
+}
+
+/* the breadcrumb keeps its small size inside a section intro */
+.section-intro p.crumbs {
+  margin-bottom: 0;
+  font-size: 0.875rem;
+}
+
+/* On a phone the table stacks: each row becomes a block with the feature on
+   top and both answers under it, each labelled, so the IUL column is never
+   hidden off to the side. */
+@media (max-width: 639px) {
+  .compare {
+    overflow: visible;
+  }
+  .compare table {
+    min-width: 0;
+  }
+  .compare thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+  }
+  .compare tbody,
+  .compare tr,
+  .compare th,
+  .compare td {
+    display: block;
+    width: auto;
+  }
+  .compare tbody tr {
+    padding: var(--sp-2) var(--sp-2) var(--sp-1);
+    border-bottom: 1px solid var(--line);
+  }
+  .compare tbody tr:last-child {
+    border-bottom: 0;
+  }
+  .compare tbody th,
+  .compare td {
+    padding: 0;
+    border: 0;
+  }
+  .compare tbody th {
+    width: auto;
+    margin-bottom: var(--sp-1);
+  }
+  .compare td {
+    display: grid;
+    gap: 2px;
+    margin-bottom: var(--sp-1);
+    padding: var(--sp-1) 12px;
+    border-radius: var(--radius-inner);
+  }
+  .compare td::before {
+    content: attr(data-label);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .compare td.compare__ours::before {
+    color: var(--p-accent);
+  }
 }

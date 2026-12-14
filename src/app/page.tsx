@@ -1,17 +1,22 @@
 import { FloorChart } from "@/components/Ledger";
 import { Arrow, JsonLd, SiteFooter, SiteHeader } from "@/components/SiteChrome";
+import { TopicCards } from "@/components/Topics";
 import {
   AccessVisual,
   GrowthVisual,
   Icon,
   ProtectionVisual,
 } from "@/components/Visuals";
+import { COMPARE, STRATEGIES } from "@/content/library";
 import { CAREER } from "@/content/phil";
 import { faqSchema } from "@/lib/schema";
 import { CTA, SITE, TEL } from "@/lib/site";
 
-/* Harbor look (2026-12-03), restructured 2026-12-07 to a plain advisor page:
-   hero → three benefits → one chart → meet Phil → four steps → FAQ → contact.
+/* Harbor look (2026-12-03), restructured 2026-12-07 to a plain advisor page,
+   and again after Phil's 2026-12-10 call: hero → three benefits → strategies
+   → one chart → compare your plan → meet Phil → three steps → FAQ → contact.
+   The strategy and compare cards lead to their own pages (Topics.tsx), so the
+   home page stays short and the long reading lives one click away.
    Each section is a heading, one sentence and one visual or control; the longer
    explanations live in the FAQ, closed until asked for. Spacing: one 8px scale
    (globals.css, --sp-*). */
@@ -57,26 +62,23 @@ const BENEFITS = [
   },
 ];
 
+/* Phil (2026-12-10): three steps, and a 20-minute first call, because
+   "everybody can spare 20 minutes". */
 const STEPS: [string, string, string][] = [
   [
-    "Talk",
-    "We talk about what you have and what you want it to do.",
-    "30 minutes",
+    "A 20-minute call",
+    "You tell me what you have and what you want it to do. I tell you honestly if this fits.",
+    "20 minutes",
   ],
   [
-    "Design",
-    "I build your plan and run the numbers. That part’s on me.",
-    "On me",
+    "I design your plan",
+    "I build it around your age, your health and your money, and run the numbers. That work is on me.",
+    "No cost",
   ],
   [
-    "Review",
-    "We go through it line by line. Change anything you like.",
-    "1 hour",
-  ],
-  [
-    "Start",
-    "A short application, then the insurer’s review. After that, I’m with you every year.",
-    "1–2 months",
+    "We review it together",
+    "Line by line, with your CPA if you like. Change anything, or walk away and owe nothing.",
+    "About an hour",
   ],
 ];
 
@@ -103,7 +105,7 @@ const FAQ: [string, string][] = [
   ],
   [
     "Who is this for?",
-    "People who’ve already made their money, usually a few hundred thousand dollars or more. Real estate investors who want to borrow their next down payment. Business owners who want their family covered and a growing account to use in the meantime.",
+    "People with money they won’t need for a few years and want working harder, with less tax. Real estate investors who want to borrow their next down payment. Business owners who want their family covered and a growing account to use in the meantime.",
   ],
   [
     "Why aren’t there real numbers on this site?",
@@ -143,7 +145,7 @@ export default function Home() {
                 <h1 id="hero-h">
                   <Words text="Life insurance, built for" />{" "}
                   <span className="intro__accent">
-                    <Words text="while you’re alive." start={4} />
+                    <Words text="living." start={4} />
                   </span>
                 </h1>
                 <p className="intro__lead">
@@ -213,9 +215,24 @@ export default function Home() {
           </div>
         </section>
 
-        {/* ── Protection: one chart ─────────────────────────── */}
+        {/* ── Strategies ────────────────────────────────────── */}
         <section
           className="section ground-surface"
+          id="strategies"
+          aria-labelledby="strategies-h"
+        >
+          <div className="wrap">
+            <div className="section-intro" data-reveal="">
+              <h2 id="strategies-h">What your money can do</h2>
+              <p>One policy, several jobs. Pick the one you care about.</p>
+            </div>
+            <TopicCards topics={STRATEGIES} />
+          </div>
+        </section>
+
+        {/* ── Protection: one chart ─────────────────────────── */}
+        <section
+          className="section"
           id="protection"
           aria-labelledby="protection-h"
         >
@@ -234,6 +251,21 @@ export default function Home() {
               </p>
             </div>
             <FloorChart />
+          </div>
+        </section>
+
+        {/* ── Compare your plan ─────────────────────────────── */}
+        <section
+          className="section ground-surface"
+          id="compare"
+          aria-labelledby="compare-h"
+        >
+          <div className="wrap">
+            <div className="section-intro" data-reveal="">
+              <h2 id="compare-h">Already have a plan?</h2>
+              <p>See how it compares, side by side.</p>
+            </div>
+            <TopicCards topics={COMPARE} compact />
           </div>
         </section>
 
@@ -312,7 +344,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section-intro" data-reveal="">
               <h2 id="process-h">How it works</h2>
-              <p>About three hours of your time. I do the rest.</p>
+              <p>Three steps. The first takes twenty minutes.</p>
             </div>
             <ol className="steps" data-reveal="list">
               {STEPS.map(([title, text, time], i) => (
@@ -331,6 +363,11 @@ export default function Home() {
                 </li>
               ))}
             </ol>
+            <p className="steps__after" data-reveal="">
+              If you go ahead: a short application, then the insurer&rsquo;s
+              review, usually one to two months. After that, I&rsquo;m with you
+              every year.
+            </p>
           </div>
         </section>
 
@@ -438,16 +475,18 @@ export default function Home() {
                     inputMode="tel"
                   />
                 </div>
+                {/* Phil (2026-12-10) worried a dollar-amount question would
+                    turn people away; this sorts by interest instead. */}
                 <div className="field">
-                  <label htmlFor="f-range">
-                    Amount you&rsquo;re considering
-                  </label>
-                  <select id="f-range" name="range" defaultValue="">
+                  <label htmlFor="f-topic">What interests you most?</label>
+                  <select id="f-topic" name="topic" defaultValue="">
                     <option value="">Not sure yet</option>
-                    <option>Under $250,000</option>
-                    <option>$250,000 to $500,000</option>
-                    <option>$500,000 to $1,000,000</option>
-                    <option>Over $1,000,000</option>
+                    {STRATEGIES.filter(
+                      (t) => t.slug !== "what-can-go-wrong",
+                    ).map((t) => (
+                      <option key={t.slug}>{t.short}</option>
+                    ))}
+                    <option>Comparing it with my current plan</option>
                   </select>
                 </div>
                 <div className="btn-row field--wide">

@@ -1,3 +1,4 @@
+import { COMPARE, STRATEGIES } from "@/content/library";
 import { abs, licenseLine, PHIL, SITE } from "@/lib/site";
 
 /* /llms.txt: a plain-text map of the site for AI tools (llmstxt.org).
@@ -18,6 +19,21 @@ export function GET() {
     "",
     `- [Home](${abs("/")}): what a properly structured, max-funded IUL does, how working with Phil works, and common questions`,
     `- [About Phil Isan](${abs("/about")}): career, licensing, how he is paid`,
+    "",
+    "## Strategies",
+    "",
+    ...STRATEGIES.map(
+      (t) => `- [${t.short}](${abs(`/strategies/${t.slug}`)}): ${t.card}`,
+    ),
+    "",
+    "## Compare your plan",
+    "",
+    ...COMPARE.map(
+      (t) => `- [${t.short}](${abs(`/compare/${t.slug}`)}): ${t.card}`,
+    ),
+    "",
+    "## Legal",
+    "",
     `- [Disclosures](${abs("/disclosures")}): important information about indexed universal life`,
     "",
   ];
