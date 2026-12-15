@@ -18,6 +18,7 @@ export function GET() {
     "## Pages",
     "",
     `- [Home](${abs("/")}): what a properly structured, max-funded IUL does, how working with Phil works, and common questions`,
+    `- [How it works](${abs("/process")}): the eight steps, from the first 20-minute call to the yearly review`,
     `- [About Phil Isan](${abs("/about")}): licensing, how he is paid`,
     "",
     "## Strategies",

@@ -19,8 +19,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: UPDATED,
       priority: 0.7,
     })),
-    { url: abs("/about"), lastModified: "2026-12-10", priority: 0.8 },
+    { url: abs("/process"), lastModified: "2026-12-15", priority: 0.8 },
+    { url: abs("/about"), lastModified: "2026-12-15", priority: 0.8 },
     { url: abs("/disclosures"), lastModified: "2026-12-10", priority: 0.2 },
-    { url: abs("/privacy"), lastModified: "2026-12-07", priority: 0.2 },
+    { url: abs("/privacy"), lastModified: "2026-12-15", priority: 0.2 },
   ];
 }

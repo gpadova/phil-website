@@ -356,7 +356,10 @@ export default function Home() {
             <p className="steps__after" data-reveal="">
               If you go ahead: a short application, then the insurer&rsquo;s
               review, usually one to two months. After that, I&rsquo;m with you
-              every year.
+              every year.{" "}
+              <a className="inline-link" href="/process">
+                See all eight steps
+              </a>
             </p>
           </div>
         </section>

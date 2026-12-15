@@ -6,7 +6,13 @@ import { BOOK, licenseLine, MESSAGE, SITE } from "@/lib/site";
    load, so the kit scripts (nav menu, hero entrance, scroll reveals) start
    fresh on every page. */
 
-type Current = "home" | "strategies" | "compare" | "about" | "legal";
+type Current =
+  | "home"
+  | "strategies"
+  | "compare"
+  | "process"
+  | "about"
+  | "legal";
 
 type NavItem = {
   href: string;
@@ -160,7 +166,7 @@ export function SiteFooter() {
           <nav className="site-footer__links" aria-label="Footer">
             <a href="/strategies">Strategies</a>
             <a href="/compare">Compare your plan</a>
-            <a href="/#process">How it works</a>
+            <a href="/process">How it works</a>
             <a href="/about">About Phil</a>
             <a href="/#faq">FAQ</a>
             <a href="/#contact">Contact</a>

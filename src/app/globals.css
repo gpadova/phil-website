@@ -591,6 +591,16 @@ html main > section.section > .wrap.split {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+/* /process: eight cards, two rows of four */
+@media (min-width: 1200px) {
+  .steps--eight {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+.steps--eight h2 {
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
 .steps__after {
   max-width: 60ch;
   margin-top: var(--sp-4);
