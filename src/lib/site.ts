@@ -1,6 +1,6 @@
 /* One identity, everywhere (docs/research/seo-ai-seo.md, step 1).
    Every page, the footer, the structured data, robots, the sitemap and
-   llms.txt read from here, so the name, phone, email and domain can never
+   llms.txt read from here, so the name, email, booking link and domain can never
    drift apart. Change a fact here and it changes across the site.
 
    Waiting on Phil (see the questions in docs/research/seo-ai-seo.md):
@@ -22,14 +22,18 @@ export const SITE = {
   description:
     "Phil Isan designs and manages properly structured, max-funded Indexed Universal Life (IUL) policies for people with serious money, from Boca Raton, Florida. No fee to you, ever.",
   email: "phillip@planwithpinpoint.com",
-  phone: "321-652-5057",
+  /* Phil (2026-12-15): no phone number anywhere on the site. People book a
+     free 20-minute call here instead. His calendar event is still set to 30
+     minutes, so he needs to change it (or send a 20-minute link). */
+  booking: "https://book.planwithpinpoint.com/",
   city: "Boca Raton",
   region: "FL",
   regionName: "Florida",
   logo: "/brand/pinpoint-financial-logo.png",
 } as const;
 
-export const TEL = `tel:+1${SITE.phone.replace(/-/g, "")}`;
+/* The main action everywhere: the calendar (Phil, 2026-12-15) */
+export const BOOK = "Book a free 20-minute call";
 
 export const PHIL = {
   name: "Phillip Isan",
@@ -59,7 +63,8 @@ export const ORG_SAME_AS = [
   "https://www.facebook.com/pinpointfinancialus",
 ];
 
-export const CTA = "I’d like to learn more";
+/* The second way in: the short form on the home page */
+export const MESSAGE = "Send me a message";
 
 export const abs = (path = "/") => new URL(path, SITE.url).toString();
 

@@ -39,7 +39,6 @@ export function siteGraph(): Json {
         image: abs(PHIL.portrait),
         description: SITE.description,
         slogan: SITE.tagline,
-        telephone: `+1-${SITE.phone}`,
         email: SITE.email,
         address: {
           "@type": "PostalAddress",
@@ -70,7 +69,6 @@ export function siteGraph(): Json {
         jobTitle: PHIL.jobTitle,
         image: abs(PHIL.portrait),
         url: abs("/about"),
-        telephone: `+1-${SITE.phone}`,
         email: SITE.email,
         worksFor: { "@id": ORG_ID },
         identifier: {

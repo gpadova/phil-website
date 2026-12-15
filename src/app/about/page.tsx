@@ -5,14 +5,14 @@ import {
   TalkToPhil,
 } from "@/components/SiteChrome";
 import { Icon } from "@/components/Visuals";
-import { CAREER, QUOTE } from "@/content/phil";
+import { QUOTE } from "@/content/phil";
 import { pageMeta } from "@/lib/meta";
 import { breadcrumbs, profileSchema } from "@/lib/schema";
-import { licenseLine, PHIL, SITE, TEL } from "@/lib/site";
+import { BOOK, licenseLine, PHIL, SITE } from "@/lib/site";
 
 export const metadata = pageMeta({
   title: `About ${PHIL.shortName}, IUL specialist in ${SITE.city}`,
-  description: `${PHIL.shortName} has advised clients since 2009 and designs max-funded Indexed Universal Life policies from ${SITE.city}, ${SITE.regionName}. His career, his licensing, and how he gets paid.`,
+  description: `${PHIL.shortName} has advised clients since 2009 and designs max-funded Indexed Universal Life policies from ${SITE.city}, ${SITE.regionName}. His licensing, and how he gets paid.`,
   path: "/about",
   type: "profile",
 });
@@ -59,20 +59,9 @@ export default function About() {
                 <p>&ldquo;{QUOTE}&rdquo;</p>
               </blockquote>
               <p className="about__story">
-                I ran businesses for twelve years before I started advising, so
-                I look at money like an owner. Since 2009 I&rsquo;ve helped
-                people put serious money to work. Today I design properly
-                structured, max-funded Indexed Universal Life policies, and I
-                look after each one with the client, every year.
+                I design properly structured, max-funded Indexed Universal Life
+                policies, and I look after each one with the client, every year.
               </p>
-              <ol className="timeline" aria-label="Phil’s career">
-                {CAREER.map(([year, text]) => (
-                  <li key={year}>
-                    <span className="timeline__year">{year}</span>
-                    <span>{text}</span>
-                  </li>
-                ))}
-              </ol>
             </div>
           </div>
         </section>
@@ -109,11 +98,7 @@ export default function About() {
               </div>
               <div>
                 <dt>Experience</dt>
-                <dd>
-                  Advising since 2009, starting as a financial advisor at Edward
-                  Jones. Twelve years before that building and running
-                  businesses.
-                </dd>
+                <dd>Advising since 2009.</dd>
               </div>
               <div>
                 <dt>Based in</dt>
@@ -125,10 +110,10 @@ export default function About() {
               <div>
                 <dt>Contact</dt>
                 <dd>
-                  <a className="inline-link" href={TEL}>
-                    {SITE.phone}
+                  <a className="inline-link" href={SITE.booking} rel="noopener">
+                    {BOOK}
                   </a>{" "}
-                  or{" "}
+                  or write to{" "}
                   <a className="inline-link" href={`mailto:${SITE.email}`}>
                     {SITE.email}
                   </a>

@@ -8,9 +8,8 @@ import {
   ProtectionVisual,
 } from "@/components/Visuals";
 import { COMPARE, STRATEGIES } from "@/content/library";
-import { CAREER } from "@/content/phil";
 import { faqSchema } from "@/lib/schema";
-import { CTA, SITE, TEL } from "@/lib/site";
+import { BOOK, MESSAGE, SITE } from "@/lib/site";
 
 /* Harbor look (2026-12-03), restructured 2026-12-07 to a plain advisor page,
    and again after Phil's 2026-12-10 call: hero → three benefits → strategies
@@ -22,8 +21,6 @@ import { CTA, SITE, TEL } from "@/lib/site";
    (globals.css, --sp-*). */
 
 const EMAIL = SITE.email;
-const PHONE = SITE.phone;
-const MAIN = CTA;
 
 /* The headline's words, each in a mask so it can rise into place */
 function Words({ text, start = 0 }: { text: string; start?: number }) {
@@ -153,8 +150,12 @@ export default function Home() {
                   anytime, and a bad market year can&rsquo;t take it backwards.
                 </p>
                 <div className="btn-row">
-                  <a className="btn btn--primary" href="#contact">
-                    {MAIN}
+                  <a
+                    className="btn btn--primary"
+                    href={SITE.booking}
+                    rel="noopener"
+                  >
+                    {BOOK}
                     <Arrow />
                   </a>
                   <a className="btn btn--secondary" href="#process">
@@ -304,31 +305,20 @@ export default function Home() {
                 </p>
               </blockquote>
               <p className="about__story">
-                I ran businesses for twelve years before I started advising, so
-                I look at money like an owner. Today I build life insurance
-                policies that work for the people who own them, and I look after
-                each one with you, every year.
+                I build life insurance policies that work for the people who own
+                them, and I look after each one with you, every year.
               </p>
-              <ol
-                className="timeline"
-                aria-label="Phil’s career"
-                data-reveal="list"
-              >
-                {CAREER.map(([year, text], i) => (
-                  <li key={year} style={{ "--i": i } as React.CSSProperties}>
-                    <span className="timeline__year">{year}</span>
-                    <span>{text}</span>
-                  </li>
-                ))}
-              </ol>
               <div className="btn-row">
-                <a className="btn btn--primary" href="#contact">
-                  Talk to Phil
+                <a
+                  className="btn btn--primary"
+                  href={SITE.booking}
+                  rel="noopener"
+                >
+                  {BOOK}
                   <Arrow />
                 </a>
-                <a className="about__call" href={TEL}>
-                  <Icon name="phone" />
-                  {PHONE}
+                <a className="about__call" href="#contact">
+                  {MESSAGE}
                 </a>
               </div>
             </div>
@@ -377,9 +367,9 @@ export default function Home() {
             <div className="split__text" data-reveal="">
               <h2 id="faq-h">Questions I hear every week</h2>
               <p>
-                Something else on your mind? Call me at{" "}
-                <a className="inline-link" href={TEL}>
-                  {PHONE}
+                Something else on your mind?{" "}
+                <a className="inline-link" href={SITE.booking} rel="noopener">
+                  {BOOK}
                 </a>
                 .
               </p>
@@ -420,12 +410,16 @@ export default function Home() {
               <div className="panel-cta__text">
                 <h2 id="contact-h">Let&rsquo;s talk.</h2>
                 <p>
-                  Tell me a little about yourself. I read every message and
-                  reply myself, usually within a business day.
+                  Pick a time and we&rsquo;ll see if this fits. Or write to me:
+                  I read every message and reply myself.
                 </p>
-                <a className="panel-cta__phone" href={TEL}>
-                  <Icon name="phone" />
-                  Or call me at {PHONE}
+                <a
+                  className="btn btn--primary"
+                  href={SITE.booking}
+                  rel="noopener"
+                >
+                  {BOOK}
+                  <Arrow />
                 </a>
               </div>
               <form
@@ -491,7 +485,7 @@ export default function Home() {
                 </div>
                 <div className="btn-row field--wide">
                   <button className="btn btn--primary" type="submit">
-                    {MAIN}
+                    Send
                   </button>
                 </div>
                 <output className="form__status" data-form-status="" />

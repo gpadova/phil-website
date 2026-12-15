@@ -27,6 +27,6 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 ## Unresolved
 
-- Booking tool: his Calendly (calendly.com/phillipisan/30min) was found during research but is unconfirmed; it is not linked. CTA submits to email; phone 321-652-5057 shown.
+- Booking tool: his Calendly (calendly.com/phillipisan/30min) was found during research but is unconfirmed; it is not linked. CTA submits to email; phone [removed at Phil’s request] shown.
 - Phil's portrait: sourced from his current site / LinkedIn by the research agent (see docs/research/brand-audit.md); replace with a commissioned photo when he shoots content.
 - Licensing states / license number for the footer disclaimer.

@@ -1,6 +1,5 @@
-import { Icon } from "@/components/Visuals";
 import { COMPARE, STRATEGIES } from "@/content/library";
-import { CTA, licenseLine, SITE, TEL } from "@/lib/site";
+import { BOOK, licenseLine, MESSAGE, SITE } from "@/lib/site";
 
 /* The header and footer every page shares.
    Links between pages are plain <a> tags on purpose: each page is a full
@@ -119,8 +118,8 @@ export function SiteHeader({ current }: { current: Current }) {
           ))}
         </nav>
         <div className="nav__actions">
-          <a className="btn btn--primary" href="/#contact">
-            {CTA}
+          <a className="btn btn--primary" href={SITE.booking} rel="noopener">
+            Book a free call
           </a>
         </div>
         <button
@@ -168,7 +167,9 @@ export function SiteFooter() {
           </nav>
           <div className="site-footer__contact">
             <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
-            <a href={TEL}>{SITE.phone}</a>
+            <a href={SITE.booking} rel="noopener">
+              {BOOK}
+            </a>
           </div>
         </div>
         <p className="footer__disclosure">
@@ -209,13 +210,12 @@ export function TalkToPhil({ heading = "Want to see it with your numbers?" }) {
         I&rsquo;ll show you what yours could look like. No fee, no obligation.
       </p>
       <div className="btn-row">
-        <a className="btn btn--primary" href="/#contact">
-          {CTA}
+        <a className="btn btn--primary" href={SITE.booking} rel="noopener">
+          {BOOK}
           <Arrow />
         </a>
-        <a className="talk__call" href={TEL}>
-          <Icon name="phone" />
-          {SITE.phone}
+        <a className="talk__call" href="/#contact">
+          {MESSAGE}
         </a>
       </div>
     </aside>

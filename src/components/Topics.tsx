@@ -8,7 +8,7 @@ import {
 import { Icon, type IconName } from "@/components/Visuals";
 import { KIND_LABEL, type Topic, topicBySlug } from "@/content/library";
 import { breadcrumbs, faqSchema } from "@/lib/schema";
-import { CTA, SITE, TEL } from "@/lib/site";
+import { BOOK, MESSAGE, SITE } from "@/lib/site";
 
 /* The Strategies and Compare pages (added 2026-12-14, after Phil's
    2026-12-10 call). Phil liked how LASER Financial lays these out: one page
@@ -149,13 +149,16 @@ export function TopicPage({ topic }: { topic: Topic }) {
               <h1 id="topic-h">{topic.title}</h1>
               <p className="topic-head__lead">{topic.lead}</p>
               <div className="btn-row">
-                <a className="btn btn--primary" href="/#contact">
-                  {CTA}
+                <a
+                  className="btn btn--primary"
+                  href={SITE.booking}
+                  rel="noopener"
+                >
+                  {BOOK}
                   <Arrow />
                 </a>
-                <a className="btn btn--secondary" href={TEL}>
-                  <Icon name="phone" />
-                  {SITE.phone}
+                <a className="btn btn--secondary" href="/#contact">
+                  {MESSAGE}
                 </a>
               </div>
             </div>
@@ -208,10 +211,10 @@ export function TopicPage({ topic }: { topic: Topic }) {
               <h2 id="topic-faq-h">Fair questions</h2>
               <p>
                 Something else?{" "}
-                <a className="inline-link" href={TEL}>
-                  Call me
+                <a className="inline-link" href={SITE.booking} rel="noopener">
+                  {BOOK}
                 </a>
-                . I answer myself.
+                .
               </p>
             </div>
             <div data-reveal="">

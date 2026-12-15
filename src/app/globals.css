@@ -754,18 +754,12 @@ html .panel-cta h2 {
   line-height: 1.5;
   color: #d5dbeb;
 }
-.panel-cta__phone {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--sp-1);
-  min-height: 44px;
+/* white on the dark photo, so it doesn't sink into the navy */
+html .panel-cta__text .btn--primary {
+  justify-self: start;
   margin-top: var(--sp-1);
-  font-weight: 500;
-  color: #fff;
-}
-.panel-cta__phone:hover {
-  text-decoration: underline;
-  text-underline-offset: 4px;
+  background: #fff;
+  color: var(--p-ink);
 }
 html .panel-cta .contact__form {
   padding: var(--card-pad);
@@ -900,36 +894,6 @@ html main > section.section > .wrap.split--photo {
   font-size: 1.125rem;
   line-height: 1.6;
   color: var(--ink);
-}
-.timeline {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--sp-3);
-  width: 100%;
-  margin: var(--sp-1) 0 0;
-  padding: var(--sp-3) 0 0;
-  border-top: 1px solid var(--line);
-  list-style: none;
-}
-@media (min-width: 1024px) {
-  .timeline {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-  }
-}
-.timeline li {
-  display: grid;
-  gap: 4px;
-  align-content: start;
-  font-size: 0.9375rem;
-  line-height: 1.4;
-  color: var(--ink);
-}
-.timeline__year {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  line-height: 1.1;
-  color: var(--p-accent);
-  font-variant-numeric: lining-nums;
 }
 .about__text > .btn-row {
   align-items: center;

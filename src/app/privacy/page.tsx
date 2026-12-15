@@ -1,7 +1,7 @@
 import { JsonLd, SiteFooter, SiteHeader } from "@/components/SiteChrome";
 import { pageMeta } from "@/lib/meta";
 import { breadcrumbs } from "@/lib/schema";
-import { SITE, TEL } from "@/lib/site";
+import { SITE } from "@/lib/site";
 
 /* A plain privacy policy for what the site does today: no analytics, no
    cookies of its own, and a contact form that opens the visitor's own email.
@@ -12,7 +12,7 @@ export const metadata = pageMeta({
   path: "/privacy",
 });
 
-const UPDATED = "December 7, 2026";
+const UPDATED = "December 15, 2026";
 
 export default function Privacy() {
   return (
@@ -34,6 +34,11 @@ export default function Privacy() {
               email program, addressed to {SITE.email}, and you decide whether
               to send it. This site sets no cookies of its own and runs no
               advertising trackers.
+            </p>
+            <p>
+              Booking a call takes you to my calendar page, which runs on a
+              separate scheduling service. What you enter there goes to me
+              through that service, which may set its own cookies.
             </p>
             <p>
               Like every website, the company that hosts it keeps standard
@@ -66,10 +71,6 @@ export default function Privacy() {
               correct it, or ask me to delete it, at{" "}
               <a className="inline-link" href={`mailto:${SITE.email}`}>
                 {SITE.email}
-              </a>{" "}
-              or{" "}
-              <a className="inline-link" href={TEL}>
-                {SITE.phone}
               </a>
               .
             </p>

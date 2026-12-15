@@ -91,7 +91,7 @@ GoHighLevel page (images served via `images.leadconnectorhq.com`). Headline: "Re
 - **Activity / posts' tone:** low volume. Own posts are mostly "starting a new position" announcements (three of them for PinPoint Financial, 14–31 reactions) and one question post ("Will your retirement savings maintain your lifestyle… taxes, inflation and market risk"). Comments on others' posts are enthusiastic, exclamation-heavy ("Let's Go!", "Get on it now. Be 'First'."), including endorsements of a honey brand and an epilepsy fundraiser. Reposts a viral "Denny's angel" story. Personal, warm, salesy; not thought-leadership.
 
 ### LinkedIn company page — https://www.linkedin.com/company/pinpointfinancial/
-- Tagline: "Helping CPAs & Attorneys Maximize Client Outcomes With A Proactive Planning Team & The Power Of A Virtual Family Office" (old positioning). Financial Services · **Boca Raton, Florida** · 147 followers · 0–1 employees · **Phone 321-652-5057** · website www.planwithpinpoint.com · no posts.
+- Tagline: "Helping CPAs & Attorneys Maximize Client Outcomes With A Proactive Planning Team & The Power Of A Virtual Family Office" (old positioning). Financial Services · **Boca Raton, Florida** · 147 followers · 0–1 employees · **Phone [removed at Phil’s request]** · website www.planwithpinpoint.com · no posts.
 - Overview copy still starts "Pinpoint Planning & Strategic Consulting is focused on working closely with CPAs, EAs…"
 - Specialties: Tax Planning, Estate and Legacy Planning, Asset Protection, Legal, Risk Management, Insurance, Retirement Planning, Transition Planning, Charitable Gifting, Tax-Free Wealth Accumulation, Asset Preservation, Private Equity, Investment Management, Business Advisory.
 - Logo (200x200): royal-blue teardrop/pin shape containing a white 4-point compass star with a bullseye centre → `pinpoint-financial-logo-icon-200.jpg`
@@ -115,7 +115,7 @@ GoHighLevel page (images served via `images.leadconnectorhq.com`). Headline: "Re
 
 **URL:** https://www.facebook.com/pinpointfinancialus (found via search "Phillip Isan pinpoint"; `facebook.com/pinpointfinancial` is an unrelated credit-repair business). No login performed.
 - Page name "PinPoint Financial" · 16 followers · category "Consultor financeiro" (Financial consultant). Bio: "Helping families and business owners minimize taxes, protect and optimize their assets & enjoy tax free income with Clarity, Certainty & Control".
-- Contact info: Instagram @pinpointfinancial · **Email phillip@pinpointfinancial.us** · Messenger · **WhatsApp +1 321-652-5057**.
+- Contact info: Instagram @pinpointfinancial · **Email phillip@pinpointfinancial.us** · Messenger · **WhatsApp [removed at Phil’s request]**.
 - Profile picture: same blue-background headshot as Instagram. Cover: same yacht/turquoise artwork as the LinkedIn company cover, with a "pinpointfinancial.us" pill.
 - Posts: same templated cards as Instagram (cross-posted). One notable original post (27 Oct 2025, 3 likes / 1 comment / 1 share): a **1080x1080 half-body portrait of Phil** — navy check blazer, open white shirt, blurred bright office-lobby background — with the stacked logo top-right. Caption: "What does the Smart Money do when it comes to protecting and growing their money? … LASER FUND METHOD providing LIQUIDITY, ACCESS, SAFETY OF PRINCIPLE EARNING RETURNS WITH TAX BENEFITS… My name is Phillip Isan and I am the Founder, Member Manager & Director of PinPoint Financial. We help successful individuals & businesses do just that with Clarity, Certainty and Control." → `phil-portrait-office-facebook.jpg`
 - Phil's personal profile also surfaced (a beach photo captioned "Someday told me this was where the meeting was") — casual, Florida-coastal vibe.
@@ -154,7 +154,7 @@ Not obtainable: the original headshot file on biz-diagnostic.com (host down); Li
 | Item | Value | Where found |
 |---|---|---|
 | Name / title | Phillip Isan — President, PinPoint Financial LLC (LinkedIn, since Oct 2025); "Founder, Member Manager & Director" (Facebook); "Advanced Planning Director" (funnel footer); "Advanced Planning Lead" (website) | multiple — titles are inconsistent |
-| Phone | **321-652-5057** (also WhatsApp) | LinkedIn company page, Facebook |
+| Phone | **[removed at Phil’s request]** (also WhatsApp) | LinkedIn company page, Facebook |
 | Email (new brand) | phillip@pinpointfinancial.us | Facebook |
 | Email (old brand) | phillip@planwithpinpoint.com (site header), admin@planwithpinpoint.com (funnel footer) | website, funnel |
 | Address | Boca Raton, Florida (HQ per LinkedIn); "South Florida". **No street address published anywhere.** | LinkedIn |
