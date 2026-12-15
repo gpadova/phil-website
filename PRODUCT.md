@@ -37,7 +37,7 @@ His stated message philosophy: "The message I want to put out is not what I'm se
 ## Operating Context
 
 - **Working with him** is a multi-meeting process: introduction and expectation-setting → data collection → design (hours to 25+ hours of his work, minutes of the client's) → design review and edits → application (~3 hours his, ~30 minutes client's) → underwriting (typically 1–2 months) → placement. The client can walk away at any point.
-- **Conversion mechanism:** Primary: a free 20-minute call booked at https://book.planwithpinpoint.com/ (Phil, 2026-12-15: the funnel goes to a calendar link; the call checks fit and sets appointment #1). Secondary: a short form that opens an email to phillip@planwithpinpoint.com. **No phone number anywhere on the site or in this repo** (Phil, 2026-12-15). His calendar event is still 30 minutes; he needs to change it to 20.
+- **Conversion mechanism:** Primary: a free 30-minute call booked at https://book.planwithpinpoint.com/ (Phil, 2026-12-15: the funnel goes to a calendar link; the call checks fit and sets appointment #1). Secondary: a short form that opens an email to phillip@planwithpinpoint.com. **No phone number anywhere on the site or in this repo** (Phil, 2026-12-15). The site says 30 minutes to match his calendar.
 - **Content plan:** Phil will record long-form video that gets cut into short-form for Instagram. The site should be able to hold a "learn" section (his content pillars) later without redesign.
 - Phil is based in Boca Raton, Florida (Attio lists Delray Beach for the duplicate record; his own profiles say Boca Raton). Works virtually. No street address is published anywhere.
 

@@ -59,13 +59,13 @@ const BENEFITS = [
   },
 ];
 
-/* Phil (2026-12-10): three steps, and a 20-minute first call, because
-   "everybody can spare 20 minutes". */
+/* Phil (2026-12-10): three steps. The first call is 30 minutes, to match his
+   calendar (2026-12-15). */
 const STEPS: [string, string, string][] = [
   [
-    "A 20-minute call",
+    "A 30-minute call",
     "You tell me what you have and what you want it to do. I tell you honestly if this fits.",
-    "20 minutes",
+    "30 minutes",
   ],
   [
     "I design your plan",
@@ -334,7 +334,7 @@ export default function Home() {
           <div className="wrap">
             <div className="section-intro" data-reveal="">
               <h2 id="process-h">How it works</h2>
-              <p>Three steps. The first takes twenty minutes.</p>
+              <p>Three steps. The first takes thirty minutes.</p>
             </div>
             <ol className="steps" data-reveal="list">
               {STEPS.map(([title, text, time], i) => (

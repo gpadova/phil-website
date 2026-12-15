@@ -9,55 +9,56 @@ import { pageMeta } from "@/lib/meta";
 import { breadcrumbs } from "@/lib/schema";
 
 /* The full process, for prospects who want every step (Phil, 2026-12-15).
-   The names and the wording are our own: keep it that way. Phil still has to
-   check the wording. The home page keeps its three-step version. */
+   The Transformer step names and wording are used with permission, lightly
+   edited into Phil's voice; keep the trademark line under the cards. The
+   home page keeps its three-step version. */
 
 export const metadata = pageMeta({
   title: "How it works: the 8 steps, from first call to yearly review",
   description:
-    "What happens when you work with Phil Isan on an Indexed Universal Life policy, step by step: the first 20-minute call, the design, the application, and a review every year.",
+    "What happens when you work with Phil Isan on an Indexed Universal Life policy, step by step: the first 30-minute call, the design, the application, and a review every year.",
   path: "/process",
 });
 
-const STEPS: [title: string, text: string, time: string][] = [
+const STEPS: [name: string, text: string, time: string][] = [
   [
-    "See if it fits",
-    "A short call. You ask what you want to ask, and I tell you honestly if this is for you.",
-    "20 minutes",
+    "The Enlightenment Experience",
+    "Explore how to maximize your assets, reduce your taxes and increase your net spendable income during retirement.",
+    "30-minute call",
   ],
   [
-    "Your full picture",
-    "Our first real meeting. What you have today, what you owe in tax, and what you want it all to do.",
+    "The True Wealth Discovery",
+    "What is your ideal financial future? In our first session we look at where you are today and where you want to be.",
     "Meeting 1",
   ],
   [
-    "I design your options",
-    "I build them around your age, your health and your money. This part is my work, not yours.",
+    "The Strategic Design",
+    "I prepare several strategic options to help you reach your own retirement goals.",
     "No cost",
   ],
   [
-    "We go through the numbers",
-    "Your own illustration, year by year, in plain English. Bring your CPA if you like.",
+    "The Success Formula",
+    "We go through proposals and personalized illustrations, built around your objectives and goals.",
     "About an hour",
   ],
   [
-    "We adjust it",
-    "Change the funding, the timing or the design until it’s right. Or walk away and owe nothing.",
+    "The Refinement Process",
+    "We work together to explore and finalize the strategies, the products and the vision.",
     "Your pace",
   ],
   [
-    "You apply",
-    "I prepare the paperwork and you sign. Then the insurance company reviews your application.",
+    "The Action Blueprint",
+    "We start the paperwork and the underwriting, and I coordinate with the insurance companies recommended for your strategy.",
     "1 to 2 months",
   ],
   [
-    "Your policy starts",
-    "Your money goes straight to the insurance company. You never write me a check.",
+    "The Implementation Experience",
+    "Once you’re approved, your funds go directly to the insurance company. No check or payment is ever made to me.",
     "Once approved",
   ],
   [
-    "We review it every year",
-    "We check how it’s doing against the plan and change what needs changing, for as long as you own it.",
+    "The Accountability Factor",
+    "On each anniversary of your plan we meet to see how your Action Blueprint is doing, and make any adjustments it needs.",
     "Every year",
   ],
 ];
@@ -73,8 +74,11 @@ export default function Process() {
               <p className="crumbs">
                 <a href="/">Home</a> / How it works
               </p>
-              <h1 id="process-h">Eight steps, start to finish</h1>
-              <p>You can stop at any step before your policy starts.</p>
+              <h1 id="process-h">The Transformer&trade; process</h1>
+              <p>
+                Eight steps, start to finish. You can stop at any point before
+                your policy starts.
+              </p>
             </div>
             <ol className="steps steps--eight" data-reveal="list">
               {STEPS.map(([title, text, time], i) => (
@@ -88,16 +92,23 @@ export default function Process() {
                       {time}
                     </span>
                   </div>
-                  <h2>{title}</h2>
+                  <h2>
+                    {title}
+                    <sup>&trade;</sup>
+                  </h2>
                   <p>{text}</p>
                 </li>
               ))}
             </ol>
+            <p className="steps__after t-small">
+              Transformer and the step names are trademarks of their owner, used
+              with permission.
+            </p>
           </div>
         </section>
         <section className="section" aria-label="Talk to Phil">
           <div className="wrap prose">
-            <TalkToPhil heading="Step one takes twenty minutes." />
+            <TalkToPhil heading="Step one takes thirty minutes." />
           </div>
         </section>
       </main>

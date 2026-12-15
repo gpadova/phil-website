@@ -23,8 +23,7 @@ export const SITE = {
     "Phil Isan designs and manages properly structured, max-funded Indexed Universal Life (IUL) policies for people with serious money, from Boca Raton, Florida. No fee to you, ever.",
   email: "phillip@planwithpinpoint.com",
   /* Phil (2026-12-15): no phone number anywhere on the site. People book a
-     free 20-minute call here instead. His calendar event is still set to 30
-     minutes, so he needs to change it (or send a 20-minute link). */
+     free 30-minute call here instead, the length his calendar books. */
   booking: "https://book.planwithpinpoint.com/",
   city: "Boca Raton",
   region: "FL",
@@ -33,7 +32,7 @@ export const SITE = {
 } as const;
 
 /* The main action everywhere: the calendar (Phil, 2026-12-15) */
-export const BOOK = "Book a free 20-minute call";
+export const BOOK = "Book a free 30-minute call";
 
 export const PHIL = {
   name: "Phillip Isan",

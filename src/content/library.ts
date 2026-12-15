@@ -495,7 +495,7 @@ export const COMPARE: Topic[] = [
       ],
       [
         "Which should I fund first?",
-        "It depends on your income, your age and how much you have to place. That’s what the first 20-minute call is for.",
+        "It depends on your income, your age and how much you have to place. That’s what the first 30-minute call is for.",
       ],
     ],
     related: ["tax-free-retirement", "iras-and-401ks", "growth-and-protection"],

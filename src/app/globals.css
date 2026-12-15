@@ -601,6 +601,15 @@ html main > section.section > .wrap.split {
   font-size: 1.5rem;
   line-height: 1.2;
 }
+.steps--eight sup {
+  margin-left: 1px;
+  font-size: 0.5em;
+  line-height: 0;
+  vertical-align: 0.7em;
+}
+.steps__after.t-small {
+  font-size: 0.875rem;
+}
 .steps__after {
   max-width: 60ch;
   margin-top: var(--sp-4);
